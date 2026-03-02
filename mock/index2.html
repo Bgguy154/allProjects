@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Specific LI</title>
+</head>
+<body>
+
+<script>
+const body = document.querySelector("body");
+
+const ul = document.createElement("ul");
+body.append(ul);
+
+const btn = document.createElement("button");
+btn.style.height = "30px";
+btn.style.width = "60px";
+btn.textContent = "Insert";
+body.prepend(btn);
+
+let liCount = 0;
+
+btn.addEventListener("click", (e) => {
+  e.preventDefault();
+  liCount++;
+  if(liCount>=6){
+    btn.disabled=true;
+    btn.innerHTML=""
+    return;
+  }
+  const li=document.createElement("li");
+  li.style.padding = "6px";
+  li.textContent=`${liCount}`;
+  const btn2=document.createElement("button");
+  btn2.textContent="Delete";
+  btn2.addEventListener("click",(e)=>{
+    e.preventDefault();
+    li.remove();
+    btn2.remove();
+  })
+  ul.appendChild(li);
+  ul.appendChild(btn2);
+});
+</script>
+
+</body>
+</html>

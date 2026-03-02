@@ -1,0 +1,146 @@
+footer {
+  min-height: 300px;
+  width: 95%;
+  border: solid 0.125rem black;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background-color: rgb(43, 16, 5);
+  color: aliceblue;
+}
+
+footer a {
+  color: aliceblue;
+  text-decoration: none;
+}
+
+footer aside {
+  border-top: solid 0.0625rem gray;
+  display: flex;
+  justify-content: space-between;
+  padding: 2%;
+}
+
+footer form {
+  display: flex;
+  align-items: center;
+}
+
+footer ul li{
+      list-style: none;
+      text-align: left;
+}
+
+footer form input {
+  flex: 1;
+  height: 40px;
+}
+
+footer aside ul {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.footer-top nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 1.875rem;
+}
+
+footer h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: beige;
+}
+
+footer h2 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: bisque;
+}
+
+footer form input {
+  background-color: rebeccapurple;
+  height: 3rem;
+  border-top-left-radius: 3.125rem;
+  border-bottom-left-radius: 3.125rem;
+  padding: 10px;
+  margin-top: 1%;
+  outline: none;
+  border: solid 2px purple;
+}
+
+footer form button {
+  height: 3rem;
+  width: 2.5rem;
+  border-top-right-radius: 3.125rem;
+  border-bottom-right-radius: 3.125rem;
+  background-color: blueviolet;
+  margin-top: 1.5px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 48rem) {
+  .footer-top {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .footer-top nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  footer aside {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  footer aside ul {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  aside {
+    margin-top: 10px;
+  }
+}
+
+@media screen and (max-width: 30rem) {
+  .footer-top nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  footer aside ul {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  footer form {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  footer form input {
+    width: 70%;
+  }
+
+  footer form button {
+    width: 10%;
+  }
+  aside {
+    margin-top: 10px;
+  }
+}

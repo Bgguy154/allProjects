@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <title>All CSS Positions Demo</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        height: 200vh; /* so we can scroll */
+      }
+
+      /* STATIC (default) */
+      .static-box {
+        background: lightgray;
+        padding: 15px;
+        margin: 20px;
+        top: 20px; /* will NOT work */
+      }
+
+      /* RELATIVE */
+      .relative-box {
+        position: relative;
+        background: lightblue;
+        padding: 20px;
+        margin: 20px;
+        top: 20px; /* moves from original position */
+        left: 20px;
+      }
+
+      /* ABSOLUTE inside relative */
+      .absolute-box {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: coral;
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      /* STICKY */
+      .sticky-box {
+        position: sticky;
+        top: 0;
+        background: gold;
+        padding: 15px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      /* FIXED */
+      .fixed-box {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: black;
+        color: white;
+        padding: 12px;
+        border-radius: 5px;
+      }
+
+      .container {
+        position: relative; /* for absolute child */
+        background: #f2f2f2;
+        margin: 20px;
+        padding: 40px;
+        height: 200px;
+      }
+      .a{
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- STICKY -->
+     <div class="a">
+    <div class="sticky-box">I am Sticky (I stick when you scroll)</div>
+    </div>
+
+    <!-- STATIC -->
+     <div class="a">
+    <div class="static-box">
+      I am Static (default position, top property does nothing)
+    </div>
+
+    <!-- RELATIVE -->
+    <div class="relative-box">
+      I am Relative (moved 20px from original position)
+    </div>
+
+    <!-- ABSOLUTE inside RELATIVE -->
+    <div class="container">
+      I am a Relative Container
+      <div class="absolute-box">I am Absolute (top-right of container)</div>
+    </div>
+
+    <!-- FIXED -->
+    <div class="fixed-box">I am Fixed (always visible)</div>
+    </div>
+  </body>
+</html>

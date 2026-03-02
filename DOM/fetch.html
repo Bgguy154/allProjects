@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>List of Products</div>
+    <ul id="li"></ul>
+    <script>
+    const li = document.querySelector("#li");
+
+async function fetchPosts() {
+  try {
+    const res = await fetch("https://dummyjson.com/products");
+    if (!res.ok) throw new Error("API wrong");
+
+    const data = await res.json();
+
+    // Nested fetch inside loop
+    const productsWithDetails = await Promise.all(
+      data.products.map(async (item) => {
+        const detailRes = await fetch(
+          `https://dummyjson.com/products/${item.id}`
+        );
+        const detailData = await detailRes.json();
+
+        return {
+          ...item,
+          description: detailData.description,
+        };
+      })
+    );
+
+    li.innerHTML = productsWithDetails
+      .map(
+        (item) => `
+          <li>
+            <h4>${item.title}</h4>
+            <p>Price: $${item.price}</p>
+            <p>${item.description}</p>
+          </li>
+        `
+      )
+      .join("");
+  } catch (err) {
+    console.log(err);
+  }
+}
+
+fetchPosts();
+
+
+    //Debouncing
+    // function debounce(fn,delay){
+    //   let timer;
+    //   return function(...args){
+    //     clearTimeout(timer);
+    //     timer=setTimeout(()=>{
+    //     //    fn(...args); 
+    //     fn.apply(this,args)
+    //     },delay)
+    //   }
+    // }
+
+    // function search(msg){
+    //     console.log("Searching ofr ",msg);
+    // }
+    // const slowMsg=debounce(search,1000);
+    // slowMsg("Har");
+    // slowMsg("hard Inter");
+    // slowMsg("Hard Onterview Questions")
+
+
+    //throttling
+
+    // function throttle(fn,delay){
+    //    let lastTime=0;
+    //    return function(...args){
+    //     let now=Date.now();
+    //     if(now-lastTime>=delay){
+    //         fn(...args);
+    //         lastTime=now;
+    //     }
+    //    }
+
+    // }
+
+    // function say(msg){
+    //     console.log(msg);
+    // }
+
+    // const messages=throttle(say,500);
+    // messages("Hi");
+    // setTimeout(()=>{messages("Bye")},300);
+    // setTimeout(()=>{messages("Hello")},1000)
+
+
+    </script>
+  </body>
+</html>

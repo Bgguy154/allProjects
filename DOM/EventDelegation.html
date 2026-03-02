@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="gp">
+        <h3>I amGP</h3>
+         <div id="p">
+            <h2>I am parent</h2>
+        <div id="child">
+           <h1>I am Child</h1>
+        </div>
+        </div>
+        <div id="p2">
+           <h4>h2</h4>
+        </div>
+        <div id="p3">
+           <h4>h3</h4>
+        </div>
+    </div>
+    <script>
+        const child=document.querySelector("#child");
+        const parent=document.querySelector("#p");
+        const grandParent=document.querySelector("#gp");
+        // event delegation
+        grandParent.addEventListener("click",(e)=>{
+            e.preventDefault();
+            console.log(e.currentTarget);
+            console.log(e.target);
+        })
+
+        //dom traversal
+    //    console.log(grandParent.closest("body"))//body
+    //    console.log(grandParent.closest("div"))//itself
+    //    console.log(child.closest("div").parentElement)//p
+    //    console.log(grandParent.childNodes);//nodelist incldes text nodes
+    //    console.log(grandParent.children);//html collection only tags
+    //    console.log(grandParent.firstChild);//text node
+    //    console.log(grandParent.firstElementChild);//h3
+    //    console.log(parent.nextElementSibling)//p2
+    //    console.log(parent.previousElementSibling);//h3 i am gp
+
+
+    </script>
+</body>
+</html>

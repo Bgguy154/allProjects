@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App</title>
+    <style>
+      *,
+      *::after,
+      *::before {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .quiz {
+        width: 450px;
+        padding: 25px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      h2 {
+        color: white;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+      }
+
+      .timer {
+        align-self: flex-end;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 6px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .questions p {
+        color: #fff;
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+
+      ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      li {
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 12px;
+        font-size: 1rem;
+        cursor: pointer;
+        color: #fff;
+        transition: 0.3s ease;
+        border: none;
+      }
+
+      li:hover {
+        background: rgba(255, 255, 255, 0.45);
+        transform: scale(1.02);
+      }
+
+      li.selected {
+        background: #fff;
+        color: #333;
+        font-weight: 700;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+
+      button {
+        padding: 10px 25px;
+        border-radius: 10px;
+        border: none;
+        background: rgba(255, 255, 255, 0.25);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      button:hover {
+        background: rgba(255, 255, 255, 0.45);
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h2>Quiz App</h2>
+      <section class="quiz">
+        <div class="timer">01:02:10</div>
+        <div class="questions">
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolore ipsa
+            blanditiis reiciendis sapiente repellat exercitationem. Dolorum ad
+            ex quis quaerat, officia magnam doloremque.
+          </p>
+        </div>
+        <div class="options">
+          <ul>
+            <li>Opt1</li>
+            <li>Opt2</li>
+            <li>Opt3</li>
+            <li>Opt4</li>
+          </ul>
+        </div>
+        <div class="buttons">
+          <button>Prev</button>
+          <button>Next</button>
+        </div>
+      </section>
+    </main>
+    <script>
+      class Questions{
+        constructor({id,text,options,correctOption,type}){
+            this.id = id;
+          this.text = text;
+          this.options = options;
+          this.correctOption = correctOption;
+          this.type = type;
+        }
+      }
+      const questions = [
+  new Questions({
+    id: 1,
+    text: "Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Venus", "Jupiter"],
+    correctOption: 1,
+    type: "mcq",
+  }),
+  new Questions({
+    id: 2,
+    text: "HTML stands for?",
+    options: [
+      "Hyper Text Makeup Language",
+      "Hyper Text Markup Language",
+      "High Text Markup Language",
+      "Hyperlinks Text Markup Language",
+    ],
+    correctOption: 1,
+    type: "mcq",
+  }),
+  new Questions({
+    id: 3,
+    text: "The Earth is flat.",
+    options: ["True", "False"],
+    correctOption: 1,
+    type: "true-false",
+  }),
+  new Questions({
+    id: 4,
+    text: "What is the capital of India?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    correctOption: 1,
+    type: "mcq",
+  }),
+  new Questions({
+    id: 5,
+    text: "2 + 2 equals?",
+    options: ["3", "4", "5", "22"],
+    correctOption: 1,
+    type: "mcq",
+  }),
+];
+
+const options = document.querySelector(".options");
+const nextBtn=document.querySelector(".buttons").children[1];
+const prevBtn = document.querySelector(".buttons").children[0];
+
+class Quiz{
+    constructor(questions,duration){
+        this.questions=questions;
+        this.duration=duration;
+        this.userresponse={};
+        this.score=0;
+        this.currquesIndex=0;
+    }
+    start(){
+        this.currentQuestion();
+        this.startTimer();
+        prevBtn.style.display="none";
+    }
+
+    currentQuestion(){
+        const idx=this.currquesIndex;
+        const questionTextElement=document.querySelector("p");
+        questionTextElement.textContent=this.questions[idx].text;
+
+        this.displayOptions(idx);
+
+        prevBtn.style.display=idx==0?"none":"block";
+    }
+
+    displayOptions(qIdx){
+        const optionsUL=document.querySelector("ul");
+        const opts=this.questions[qIdx].options;
+        optionsUL.innerHTML=opts.map((option,index)=>
+    `<li data-index="${index}">${option}</li>`)
+    .join("");
+    }
+
+    prevQuestion(){
+        if(this.currquesIndex==0)return;
+
+        if(this.currquesIndex==this.questions.length-1){
+             const nextBtn = document.querySelector(".buttons").lastElementChild;
+      nextBtn.textContent = "next";
+    }
+    this.currquesIndex--;
+    this.currentQuestion();
+    }
+
+    nextQuestion(){
+        if (this.currquesIndex === this.questions.length - 1) {
+      this.submit();
+      return;
+    }
+
+    if(this.currquesIndex===this.questions.length-2){
+        const nextBtn = document.querySelector(".buttons").lastElementChild;
+      nextBtn.textContent = "submit";
+    }
+    this.currquesIndex++;
+    this.currentQuestion();
+    }
+
+    startTimer() {
+  const timerElement = document.querySelector(".timer");
+  let remainingTime = this.duration * 60;
+
+  const interval = setInterval(() => {
+    const hr = Math.floor(remainingTime / 3600);
+    const min = Math.floor((remainingTime % 3600) / 60);
+    const sec = remainingTime % 60;
+
+    timerElement.textContent =
+      `${String(hr).padStart(2, "0")}:` +
+      `${String(min).padStart(2, "0")}:` +
+      `${String(sec).padStart(2, "0")}`;
+
+    remainingTime--;
+
+    if (remainingTime < 0) {
+      clearInterval(interval);
+      this.submit();
+    }
+  }, 1000);
+}
+
+captureUserResponse(userSelectedOption){
+    const qIdx=this.currquesIndex;
+    this.userresponse[qIdx]=userSelectedOption;
+}
+
+calculateScore(){
+    this.score=0;
+    for(let questionIdx in this.userresponse){
+        const selectedOption=this.userresponse[questionIdx];
+        const correctOption=this.questions[questionIdx].correctOption;
+        if(correctOption==selectedOption){
+            this.score++;
+        }
+    }
+}
+
+submit(){
+    this.calculateScore();
+    console.log(this.userresponse);
+    console.log("score",this.score);
+}
+}
+
+
+
+const q1=new Quiz(questions,20);
+q1.start();
+
+options.addEventListener("click",(e)=>{
+    if(e.target.matches("li")){
+       document.querySelectorAll("li").forEach(li=>{
+        li.classList.remove("selected");
+       })
+       e.target.classList.add("selected");
+
+        const optionIdx=Number(e.target.dataset.index);
+        q1.captureUserResponse(optionIdx);
+    }
+})
+
+prevBtn.addEventListener("click", () => {
+  q1.prevQuestion();
+});
+
+nextBtn.addEventListener("click", () => {
+  q1.nextQuestion();
+});
+    </script>
+  </body>
+</html>

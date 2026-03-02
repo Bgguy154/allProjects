@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroX - AI Productivity</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#0f0f1b;
+  color:#fff;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* Navbar */
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  position:sticky;
+  top:0;
+  background:rgba(15,15,27,0.8);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#7f5af0;
+}
+
+.nav-links{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#7f5af0;
+}
+
+/* Button */
+
+.btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:linear-gradient(45deg,#7f5af0,#2cb67d);
+  color:white;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* Hero */
+
+.hero{
+  height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 10%;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+}
+
+.hero h1{
+  font-size:3rem;
+  margin-bottom:20px;
+}
+
+.hero p{
+  margin-bottom:30px;
+  font-size:1.1rem;
+  opacity:0.9;
+}
+
+/* Floating animation */
+
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-15px);}
+}
+
+.hero-content{
+  animation:float 3s infinite alternate;
+}
+
+/* Sections */
+
+section{
+  padding:80px 8%;
+  text-align:center;
+}
+
+section h2{
+  font-size:2rem;
+  margin-bottom:40px;
+  color:#7f5af0;
+}
+
+/* Grid Layout */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+/* Cards */
+
+.card{
+  padding:30px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(8px);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 30px rgba(127,90,240,0.4);
+}
+
+/* Pricing */
+
+.price{
+  font-size:28px;
+  margin:15px 0;
+}
+
+.highlight{
+  border:2px solid #7f5af0;
+  transform:scale(1.05);
+}
+
+/* Testimonials */
+
+.testimonial{
+  font-style:italic;
+}
+
+/* Contact */
+
+form{
+  max-width:500px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+input, textarea{
+  padding:12px;
+  border:none;
+  border-radius:6px;
+}
+
+textarea{
+  resize:none;
+  height:120px;
+}
+
+/* Footer */
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#0d0d17;
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">NeuroX</div>
+    <ul class="nav-links">
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="btn">Get Started</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>AI That Supercharges Your Productivity</h1>
+    <p>Automate tasks, analyze performance and boost team efficiency using powerful AI tools.</p>
+    <button class="btn">Start Free Trial</button>
+  </div>
+</section>
+
+<section>
+  <h2>Powerful Features</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Smart Automation</h3>
+      <p>AI automates repetitive tasks instantly.</p>
+    </div>
+    <div class="card">
+      <h3>Analytics Dashboard</h3>
+      <p>Real-time performance tracking.</p>
+    </div>
+    <div class="card">
+      <h3>Team Collaboration</h3>
+      <p>Work smarter with shared AI tools.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Pricing Plans</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Basic</h3>
+      <div class="price">$9/mo</div>
+      <p>Essential features</p>
+      <button class="btn">Choose</button>
+    </div>
+
+    <div class="card highlight">
+      <h3>Pro</h3>
+      <div class="price">$29/mo</div>
+      <p>Advanced automation + analytics</p>
+      <button class="btn">Choose</button>
+    </div>
+
+    <div class="card">
+      <h3>Enterprise</h3>
+      <div class="price">$99/mo</div>
+      <p>Full AI suite + support</p>
+      <button class="btn">Choose</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Testimonials</h2>
+  <div class="grid">
+    <div class="card testimonial">
+      "NeuroX transformed how our team works!"
+      <br><br>- Sarah
+    </div>
+    <div class="card testimonial">
+      "The automation features are game-changing."
+      <br><br>- Rahul
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message"></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 NeuroX. All Rights Reserved.
+</footer>
+
+</body>
+</html>

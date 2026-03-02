@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+
+      //Promises
+      function A() {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            console.log("A id called");
+            //   resolve("g");
+            reject("rejected");
+          }, 1000);
+        });
+      }
+
+      function B() {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            console.log("B id called");
+            resolve("d");
+          }, 1000);
+        });
+      }
+
+      function C() {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            console.log("C id called");
+            resolve("d");
+          }, 1000);
+        });
+      }
+
+      function D() {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            console.log("D id called");
+            resolve("d");
+          }, 1000);
+        });
+      }
+
+     const p1 = A();
+const p2 = B();
+const p3 = C();
+const p4 = D();
+
+Promise.all([p1, p2, p3, p4])
+  .then(res => console.log("ALL:", res))
+  .catch(err => console.log("ALL:", err));
+
+// Promise.allSettled
+Promise.allSettled([p1, p2, p3, p4])
+  .then(res => console.log("ALLSETTLED:", res));
+
+// Promise.any
+Promise.any([p1, p2, p3, p4])
+  .then(res => console.log("ANY:", res))
+  .catch(err => console.log("ANY:", err));
+
+// Promise.race
+Promise.race([p1, p2, p3, p4])
+  .then(res => console.log("RACE:", res))
+  .catch(err => console.log("RACE:", err));
+
+
+ // function A(callback){
+      //     setTimeout(() => {
+      //     console.log("a");
+      //     callback();
+      // }, 1000);
+      // }
+      // function B(callback){
+      //     setTimeout(() => {
+      //     console.log("b");
+      //     callback();
+      // }, 1000);
+      // }
+      // function C(callback){
+      //   setTimeout(() => {
+      //     console.log("c");
+      //     callback();
+      // }, 1000);
+      // }
+      // function D(callback){
+      //     setTimeout(()=>{
+      //     console.log("d");
+      //     callback();
+      //     },1000)
+      // }
+
+      // A(()=>{
+      //     B(()=>{
+      //         C(()=>{
+      //             D(()=>{
+      //                 console.log("done")
+      //             })
+      //         })
+      //     })
+      // })
+
+
+      //   A()
+    //     .then(B)
+    //     .then(C)
+    //     .then(D)
+    //     .then(() => console.log("done"))
+    //     .catch((err) => console.log(err));
+    </script>
+  </body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="timer">0</div>
+    <button>Start</button>
+    <script>
+        const timer=document.querySelector("#timer")
+        const btn=document.querySelector("button");
+        btn.addEventListener("click",(e)=>{
+            e.preventDefault();
+           setInterval(()=>{
+            let newTime=parseInt(timer.textContent);
+            timer.textContent=`${newTime+1}`
+           },1000)
+            
+        })
+
+
+Promise Chaining
+
+function getUsers(){
+    return new Promise((resolve)=>{
+        setTimeout(()=>{
+            resolve({name:"Tanmay",id:1})
+        },4000)
+    })
+}
+
+function getPosts(){
+    return new Promise((resolve)=>{
+        setTimeout(()=>{
+          resolve(["Post1","Post2"])
+        },3000)
+    })
+}
+
+
+// getUsers()
+// .then((res)=>{
+//     console.log(res)
+//     return getPosts(res.id)
+// })
+// .then((posts)=>{
+//   console.log(posts)
+// })
+// .catch(err=>console.log(err))
+
+getUsers()
+  .then(user => getPosts(user.id))
+  .then(posts => console.log(posts));
+
+
+
+
+
+
+
+
+  // ===============================
+// call(), apply(), bind() - One Complete Example
+// ===============================
+
+// Two objects
+const person1 = {
+  name: "Tanmay"
+};
+
+const person2 = {
+  name: "Rahul"
+};
+
+// Normal function (NOT inside object)
+function greet(age, city) {
+  console.log(
+    `Hi, I'm ${this.name}, I'm ${age} years old and I live in ${city}`
+  );
+}
+
+console.log("------ Using call() ------");
+// call() -> executes immediately
+// arguments passed separately
+greet.call(person1, 22, "Pune");
+
+console.log("------ Using apply() ------");
+// apply() -> executes immediately
+// arguments passed as array
+greet.apply(person2, [25, "Mumbai"]);
+
+console.log("------ Using bind() ------");
+// bind() -> does NOT execute immediately
+// returns a new function
+const boundFunction = greet.bind(person1, 30, "Delhi");
+
+// Now calling the returned function
+boundFunction();
+    </script>
+</body>
+</html> -->
